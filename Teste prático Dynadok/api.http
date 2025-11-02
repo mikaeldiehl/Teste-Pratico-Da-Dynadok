@@ -1,0 +1,71 @@
+###
+### Health Check
+###
+GET http://localhost:3000/health
+
+###
+### Criar Cliente 1
+###
+POST http://localhost:3000/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "email": "joao.silva@example.com",
+  "telefone": "11999999999"
+}
+
+###
+### Criar Cliente 2
+###
+POST http://localhost:3000/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "Maria Santos",
+  "email": "maria.santos@example.com",
+  "telefone": "11988888888"
+}
+
+###
+### Listar Todos os Clientes
+###
+GET http://localhost:3000/api/clientes
+
+###
+### Buscar Cliente por ID (substitua o ID)
+###
+GET http://localhost:3000/api/clientes/507f1f77bcf86cd799439011
+
+###
+### Atualizar Cliente (substitua o ID)
+###
+PUT http://localhost:3000/api/clientes/507f1f77bcf86cd799439011
+Content-Type: application/json
+
+{
+  "nome": "João Pedro Silva",
+  "telefone": "11977777777"
+}
+
+###
+### Teste de Validação - Email Inválido
+###
+POST http://localhost:3000/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "Teste",
+  "email": "email-invalido",
+  "telefone": "11999999999"
+}
+
+###
+### Teste de Validação - Dados Incompletos
+###
+POST http://localhost:3000/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "Teste"
+}
